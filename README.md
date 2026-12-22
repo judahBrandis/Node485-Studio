@@ -1,5 +1,28 @@
 # Node485-Studio
 
+## Overview
+Node485 Studio is an application designed for the <a href="https://github.com/judahBrandis/Node485" target="_blank" rel="noopener">Node485 module</a>. 
+These modules measure temperature and both AC and DC voltage and current. Using a wired connection, the slaves (Node485 modules) send data to the master
+(computer wiht Node485 Studio on it) whenever the master requests data. Not only does Node485 Studio request data, but it also automatically pairs with 
+slaves and can be used to generate real time dashboards displaying the status' of each Node485 module connected to the system. 
+
+## Current Features
+- Desktop application
+- Generates window 
+
+## Planned Features
+- Receive data from Node485 modules (In progress)
+- Allow user to determine what slave IDs are in the system through UI
+- Allow user to change how often each slave sends data
+- Log data in CSV file
+- Allow user to create a dashboard 
+- Allow user to save a dashboard
+
+## Libraries
+The main libraries used are Raylib and libmodbus. Raylib is used for creating the window / UI, while libmodbus is
+used for sending and receiving commands from the master computer side. The [libmodbus license](libmodbus-3.2.0/src/CLA.txt) can be found in the
+libmodbus folder in this project. 
+
 ## Methods
 
 <!-- ----------------------------------------------------------------------------------------------- -->
@@ -31,8 +54,8 @@ that the button takes up. 0 is none, 1 is the same height as the screen.
 
 ### Example
 ```c
-#include <raylib.h>
-#include <judahUI.h>
+#include "raylib.h"
+#include "judahUI.h"
 
 // setup window before adding a button
 
@@ -54,6 +77,146 @@ if (isButtonPressed == 0) {
 counter++;
 if (counter >= 100)
     isButtonPressed = 0;
+```
+
+</blockquote>
+    
+</details>
+
+<!-- ----------------------------------------------------------------------------------------------- -->
+<!-- setupContext() -->
+
+<details>
+<summary id="Node485-2"><strong>setupContext()</strong></summary>
+
+<blockquote>
+
+### Description
+Create a new variable for the ModBus communication and ensure connection to RS485. This function must be ran
+once at the beginning of the program before ModBus can be used. Requires libmodbus. 
+
+### Syntax
+- `setupContext(port, baud);`
+
+### Return Type
+`modbus_t *` data type. If sucessful, then returns a pointer that points to the ModBus context. If unsucessful, returns NULL. 
+
+### Parameters
+- `port`: `char *` data type. Port in which RS485 to USB adapter is connected to. 
+- `baud`: `int` data type. The baud rate of ModBus communication. In this project, 9600 is used. 
+
+### Example
+```c
+#include "judahModBus.h"
+
+int main (void) {
+    // baud rate
+    const int BAUD_RATE = 9600;
+    
+    // the port in which the RS485 to USB adapter connects
+    const char *MODBUS_PORT = "\\\\.\\COM10";
+
+    modbus_t *context = setupContext(MODBUS_PORT, BAUD_RATE);
+
+    // close ModBus communication (don't forget to do this)
+    modbus_close(context);
+    return 0;
+}
+```
+
+</blockquote>
+    
+</details>
+
+<!-- ----------------------------------------------------------------------------------------------- -->
+<!-- addSlave() -->
+
+<details>
+<summary id="Node485-3"><strong>addSlave()</strong></summary>
+
+<blockquote>
+
+### Description
+Add a new Node485 module to the system. After adding it, the master computer can read data from the module. 
+The libmodbus library is required for using this function.
+
+### Syntax
+- `addSlave(slaveList, slaveAmount, newID)`
+
+### Return Type
+`struct slave *` data type. Reallocates space whenever a new module is added, including if the list was origonally
+empty. 
+
+### Parameters
+- `slaveList`: `struct slave *` data type. List of struct slaves which includes the slave IDs and current register values. 
+- `slaveAmount`: `int` data type. Number of slaves before new slave is added.
+- `newID`: `int` data type. The slave ID of the newly added slave. 
+
+### Example
+```c
+#include "judahModBus.h"
+
+int main (void) {
+    // setup ModBus communication
+    modbus_t *context = setupContext("\\\\.\\COM10", 9600);
+
+    // add new slave with id of 1 and registers all set to -1 as default (65535 in uint16_t)
+    struct slave *listOfSlaves;
+    int slaveAmount = 0;
+    int newID = 1;
+    listOfSlaves = NULL; // necessary to avoid crashing (uses realloc)
+    listOfSlaves = addSlave(listOfSlaves, slaveAmount, newID);
+    slaveAmount++;
+
+    modbus_close(context);
+    return 0;
+}
+```
+
+</blockquote>
+    
+</details>
+
+<!-- ----------------------------------------------------------------------------------------------- -->
+<!-- readSlave() -->
+
+<details>
+<summary id="Node485-4"><strong>readSlave()</strong></summary>
+
+<blockquote>
+
+### Description
+Request data from a specific slave and store it in the list of slaves. The libmodbus library is required for using this function.
+
+### Syntax
+- `readSlave(ctx, s)`
+
+### Return Type
+`struct slave` data type. Returns the newly updated registers but same slave ID. 
+
+### Parameters
+- `ctx`: `modbus_t *` data type. The context for the ModBus communication setup using the setupContext() function from judahModBus.h.
+- `s`: `struct slave` data type. The variable that contains the slave ID and registers. 
+
+### Example
+```c
+#include "judahModBus.h"
+
+int main (void) {
+    // setup ModBus communication
+    modbus_t *context = setupContext("\\\\.\\COM10", 9600);
+
+    // add new slave with id of 1 and registers all set to -1 as default (65535 in uint16_t)
+    struct slave *listOfSlaves = NULL;
+    int mySlaveID = 1;
+    listOfSlaves = addSlave(listOfSlaves, 0, mySlaveID);
+
+    // read data from the Node485 module with slave ID 1
+    *(listOfSlaves + 0) = readSlave(context, listOfSlaves[0]);
+
+    modbus_close(context);
+    return 0;
+}
 ```
 
 </blockquote>
