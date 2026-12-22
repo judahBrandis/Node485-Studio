@@ -1,4 +1,5 @@
 # Node485-Studio
+Desktop companion app for Node485 modules. Supports automatic device discovery, manual or scheduled data polling, live dashboard visualization, and CSV logging.
 
 ## Overview
 Node485 Studio is an application designed for the <a href="https://github.com/judahBrandis/Node485" target="_blank" rel="noopener">Node485 module</a>. 
