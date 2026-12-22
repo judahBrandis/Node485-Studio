@@ -1,28 +1,35 @@
 CC = gcc
+TARGET = Node485-Studio.exe
 
-# Include paths
+# Include paths (updated for GTK4 and your current src/ UI/ core/ folders)
 CFLAGS = -std=c99 -Wall \
-         -I./raylib/include \
-         -I./judahUI \
-         -I./judahModBus \
-         -I./libmodbus-3.2.0/src
+         -I./src \
+         -I./UI \
+         -I./core/judahModBus \
+         -I./core/libmodbus-3.2.0/src \
+         $(shell pkg-config --cflags gtk4)
 
-# Linker flags (-lws2_32 is required by libmodbus on Windows)
-LDFLAGS = -L./raylib/lib -lraylib -lopengl32 -lgdi32 -lwinmm -lws2_32
+# Linker flags (GTK4 via pkg-config + -lws2_32 required by libmodbus on Windows)
+LDFLAGS = $(shell pkg-config --libs gtk4) -lws2_32
 
-# Source files
-SRCS = main.c \
-       judahUI/judahUI.c \
-       judahModBus/judahModBus.c \
-       libmodbus-3.2.0/src/modbus.c \
-       libmodbus-3.2.0/src/modbus-data.c \
-       libmodbus-3.2.0/src/modbus-rtu.c \
-       libmodbus-3.2.0/src/modbus-tcp.c
+# Source files (compiling libmodbus directly from source, just like before)
+SRCS = src/main.c \
+       UI/judahUI.c \
+       core/judahModBus/judahModBus.c \
+       core/libmodbus-3.2.0/src/modbus.c \
+       core/libmodbus-3.2.0/src/modbus-data.c \
+       core/libmodbus-3.2.0/src/modbus-rtu.c \
+       core/libmodbus-3.2.0/src/modbus-tcp.c
 
 # Default ('make'): fast build WITH console window for debugging
 debug:
-	$(CC) $(SRCS) -o Node485.exe $(CFLAGS) $(LDFLAGS)
+	$(CC) $(SRCS) -o $(TARGET) $(CFLAGS) $(LDFLAGS)
 
-# Release ('make release'): standalone executable WITHOUT console window
+# Release ('make release'): build WITHOUT console window
 release:
-	$(CC) $(SRCS) -o Node485.exe $(CFLAGS) $(LDFLAGS) -static -mwindows
+	$(CC) $(SRCS) -o $(TARGET) $(CFLAGS) $(LDFLAGS) -mwindows
+
+clean:
+	rm -f $(TARGET)
+
+.PHONY: debug release clean

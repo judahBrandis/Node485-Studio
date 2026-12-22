@@ -20,7 +20,7 @@ slaves and can be used to generate real time dashboards displaying the status' o
 - Allow user to save a dashboard
 
 ## Libraries
-The main libraries used are Raylib and libmodbus. Raylib is used for creating the window / UI, while libmodbus is
+The main libraries used are GTK and libmodbus. GTX is used for running the application's UI, while libmodbus is
 used for sending and receiving commands from the master computer side. The [libmodbus license](libmodbus-3.2.0/src/CLA.txt) can be found in the
 libmodbus folder in this project. 
 
