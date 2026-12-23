@@ -9,16 +9,20 @@
 // libmodbus
 #include <modbus.h>
 
+#define MAX_SLAVE_NAME 100
+
 struct slave {
     int slaveID;
     uint16_t slaveRegister[6];
+    char name[MAX_SLAVE_NAME];
+    float timeInterval; // how often data is collected (seconds)
 };
 
 // run once at beginning of program, 
 modbus_t *setupContext(const char *port, int baud);
 
 // add a slave to the slave list
-struct slave *addSlave(struct slave *slaveList, int slaveAmount, int newID);
+struct slave *addSlave(struct slave *slaveList, int slaveAmount, int newID, float timeForData, char *slaveName);
 
 // read data from a slave
 struct slave readSlave(modbus_t *ctx, struct slave s);

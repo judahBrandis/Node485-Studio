@@ -1,0 +1,112 @@
+/* base window & text */
+window {
+    background-color: #EAEAEA;
+    color: #222222;
+}
+
+/* main workspace area */
+.workspace-canvas {
+    background-color: #FFFFFF;
+    border-left: 1px solid #CCCCCC;
+}
+
+/* left sidebar where file and folder management is (like Inventor's panel or VS Code's explorer) */
+.sidebar {
+    background-color: #EAEAEA;
+    border-right: 1px solid #CCCCCC;
+    padding: 12px;
+}
+
+/* ribbon */
+.toolbar {
+    background-color: #F5F5F5;
+    border-bottom: 1px solid #CCCCCC;
+    padding: 6px 12px;
+    min-height: 70px;
+}
+
+/* standard subtle buttons */
+button.secondary-btn {
+    background-image: none;
+    background-color: #E6E6E6;
+    border: 1px solid #B8B8B8;
+    border-radius: 2px;
+    color: #222222;
+    padding: 6px 12px;
+}
+button.secondary-btn:hover {
+    background-image: none;
+    background-color: #DCDCDC;
+}
+
+/* primary action button */
+button.primary-btn {
+    background-image: none;
+    background-color: #0696D7;
+    border: 1px solid #057FB6;
+    border-radius: 2px;
+    color: #FFFFFF;
+    padding: 6px 16px;
+}
+button.primary-btn:hover {
+    background-image: none;
+    background-color: #057FB6;
+}
+
+/* active accent tab/button */
+headerbar button.accent-tab,
+headerbar menubutton.accent-tab > button,
+button.accent-tab {
+    background-image: none;
+    background-color: #E58900;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 0;
+}
+headerbar button.accent-tab:hover,
+headerbar menubutton.accent-tab > button:hover,
+button.accent-tab:hover {
+    background-image: none;
+    background-color: #CC7A00;
+}
+
+/* flat links like Help */
+button.nav-link {
+    background: transparent;
+    border: none;
+    color: #0696D7;
+}
+button.nav-link:hover {
+    color: #057FB6;
+    text-decoration: underline;
+}
+
+/* Sidebar section header (like VS Code's "EXPLORER") */
+.sidebar-title {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    color: #555555;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #D4D4D4;
+    margin-bottom: 2px;
+}
+
+/* flat rectangular dropdown menu */
+headerbar popover > contents {
+    border-radius: 0;
+    padding: 4px 0;
+    background-color: #F5F5F5;
+    border: 1px solid #B8B8B8;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* menu items inside the dropdown */
+headerbar popover modelbutton {
+    border-radius: 0;
+    padding: 6px 16px;
+}
+headerbar popover modelbutton:hover {
+    background-color: #DCDCDC;
+    color: #222222;
+}

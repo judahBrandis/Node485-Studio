@@ -5,6 +5,8 @@ TARGET = Node485-Studio.exe
 CFLAGS = -std=c99 -Wall \
          -I./src \
          -I./UI \
+         -I./UI/judahFile \
+         -I./UI/judahModules \
          -I./core/judahModBus \
          -I./core/libmodbus-3.2.0/src \
          $(shell pkg-config --cflags gtk4)
@@ -15,6 +17,8 @@ LDFLAGS = $(shell pkg-config --libs gtk4) -lws2_32
 # Source files (compiling libmodbus directly from source, just like before)
 SRCS = src/main.c \
        UI/judahUI.c \
+       UI/judahFile/judahFile.c \
+       UI/judahModules/judahModules.c \
        core/judahModBus/judahModBus.c \
        core/libmodbus-3.2.0/src/modbus.c \
        core/libmodbus-3.2.0/src/modbus-data.c \

@@ -23,7 +23,7 @@ modbus_t *setupContext(const char *port, int baud) {
 }
 
 // add a slave to the slave list
-struct slave *addSlave(struct slave *slaveList, int slaveAmount, int newID) {
+struct slave *addSlave(struct slave *slaveList, int slaveAmount, int newID, float timeForData, char *slaveName) {
     // increase size of slave list to fit new slave and print error if allocation fails
     struct slave *tempList = realloc(slaveList, (slaveAmount + 1) * sizeof(struct slave));
     if (tempList == NULL) {
@@ -36,6 +36,8 @@ struct slave *addSlave(struct slave *slaveList, int slaveAmount, int newID) {
 
     // propogate new slave info
     slaveList[slaveAmount].slaveID = newID;
+    strcpy(slaveList[slaveAmount].name, slaveName);
+    slaveList[slaveAmount].timeInterval = timeForData;
     for (int i = 0; i < 6; i++) {
         slaveList[slaveAmount].slaveRegister[i] = -1; // stores as 65535
     }
