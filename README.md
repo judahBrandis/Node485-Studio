@@ -9,11 +9,10 @@ slaves and can be used to generate real time dashboards displaying the status' o
 
 ## Current Features
 - Desktop application
-- Generates window 
+- Allow user to determine what slave IDs are in the system through UI
 
 ## Planned Features
 - Receive data from Node485 modules (In progress)
-- Allow user to determine what slave IDs are in the system through UI
 - Allow user to change how often each slave sends data
 - Log data in CSV file
 - Allow user to create a dashboard 
