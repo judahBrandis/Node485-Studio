@@ -1,5 +1,6 @@
 CC = gcc
 TARGET = Node485-Studio.exe
+RES = app.res
 
 # Include paths (updated for GTK4 and your current src/ UI/ core/ folders)
 CFLAGS = -std=c99 -Wall \
@@ -7,6 +8,7 @@ CFLAGS = -std=c99 -Wall \
          -I./UI \
          -I./UI/judahFile \
          -I./UI/judahModules \
+         -I./UI/judahD2D \
          -I./core/judahModBus \
          -I./core/libmodbus-3.2.0/src \
          $(shell pkg-config --cflags gtk4)
@@ -19,6 +21,7 @@ SRCS = src/main.c \
        UI/judahUI.c \
        UI/judahFile/judahFile.c \
        UI/judahModules/judahModules.c \
+       UI/judahD2D/judahD2D.c \
        core/judahModBus/judahModBus.c \
        core/libmodbus-3.2.0/src/modbus.c \
        core/libmodbus-3.2.0/src/modbus-data.c \
@@ -26,14 +29,18 @@ SRCS = src/main.c \
        core/libmodbus-3.2.0/src/modbus-tcp.c
 
 # Default ('make'): fast build WITH console window for debugging
-debug:
-	$(CC) $(SRCS) -o $(TARGET) $(CFLAGS) $(LDFLAGS)
+debug: $(RES)
+	$(CC) $(SRCS) $(RES) -o $(TARGET) $(CFLAGS) $(LDFLAGS)
 
 # Release ('make release'): build WITHOUT console window
-release:
-	$(CC) $(SRCS) -o $(TARGET) $(CFLAGS) $(LDFLAGS) -mwindows
+release: $(RES)
+	$(CC) $(SRCS) $(RES) -o $(TARGET) $(CFLAGS) $(LDFLAGS) -mwindows
+
+# Compile Windows icon resource from app.rc -> app.res
+$(RES): app.rc UI/assets/nodeLogo.ico
+	windres app.rc -O coff -o $(RES)
 
 clean:
-	rm -f $(TARGET)
+	rm -f $(TARGET) $(RES)
 
 .PHONY: debug release clean

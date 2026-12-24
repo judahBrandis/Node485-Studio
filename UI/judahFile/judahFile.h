@@ -3,6 +3,8 @@
 
 #include <gtk/gtk.h>
 
+typedef void (*FileOpenCallback)(const char *filePath, gpointer userData);
+
 // holds the widgets and state that file management needs to update
 typedef struct {
     GtkWindow *window;
@@ -11,6 +13,9 @@ typedef struct {
     GtkSingleSelection *selection;
     GtkWidget *workspaceLabel;
     char *currentFolderPath; // Full path of the currently opened folder
+
+    FileOpenCallback onFileOpen;
+    gpointer onFileOpenData;
 } FileManager;
 
 // initialize a FileManager struct and create the sidebar's scrollable list widgets

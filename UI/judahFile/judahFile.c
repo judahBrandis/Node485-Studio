@@ -101,12 +101,18 @@ static void onRowActivated(GtkListView *listView, guint position, gpointer user_
     if (type == G_FILE_TYPE_DIRECTORY) {
         // toggle expand/collapse on double-click for folders
         gtk_tree_list_row_set_expanded(row, !gtk_tree_list_row_get_expanded(row));
-    } else if (fm->workspaceLabel) {
+    } else {
         char *path = g_file_get_path(file);
-        char *msg = g_strdup_printf("Opened: %s", path ? path : "");
-        gtk_label_set_text(GTK_LABEL(fm->workspaceLabel), msg);
-        g_free(msg);
-        g_free(path);
+        if (path) {
+            if (fm->onFileOpen) {
+                fm->onFileOpen(path, fm->onFileOpenData);
+            } else if (fm->workspaceLabel) {
+                char *msg = g_strdup_printf("Opened: %s", path);
+                gtk_label_set_text(GTK_LABEL(fm->workspaceLabel), msg);
+                g_free(msg);
+            }
+            g_free(path);
+        }
     }
 
     g_object_unref(file);

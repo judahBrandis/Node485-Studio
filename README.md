@@ -10,13 +10,13 @@ slaves and can be used to generate real time dashboards displaying the status' o
 ## Current Features
 - Desktop application
 - Allow user to determine what slave IDs are in the system through UI
+- Allow user to change how often each slave sends data
+- Allow user to create a dashboard 
+- Allow user to save a dashboard
 
 ## Planned Features
 - Receive data from Node485 modules (In progress)
-- Allow user to change how often each slave sends data
 - Log data in CSV file
-- Allow user to create a dashboard 
-- Allow user to save a dashboard
 
 ## Libraries
 The main libraries used are GTK and libmodbus. GTX is used for running the application's UI, while libmodbus is

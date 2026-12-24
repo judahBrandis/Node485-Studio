@@ -27,4 +27,7 @@ struct slave *addSlave(struct slave *slaveList, int slaveAmount, int newID, floa
 // read data from a slave
 struct slave readSlave(modbus_t *ctx, struct slave s);
 
+// Read 6 holding registers into s->slaveRegister; returns 0 on success, -1 on error
+int readSlaveStatus(modbus_t *ctx, struct slave *s);
+
 #endif

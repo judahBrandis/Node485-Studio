@@ -21,8 +21,82 @@ window {
 .toolbar {
     background-color: #F5F5F5;
     border-bottom: 1px solid #CCCCCC;
-    padding: 6px 12px;
-    min-height: 70px;
+    padding: 4px 8px;
+    min-height: 0;
+}
+
+/* Top-left Node485 logo mark */
+.app-logo {
+    padding: 0 8px 0 10px;
+}
+
+/* Flush headerbar so Edge-style window controls touch the right/top edge */
+headerbar {
+    padding: 0;
+    margin: 0;
+    min-height: 36px;
+}
+
+headerbar > windowhandle > box {
+    padding: 0;
+    margin: 0;
+}
+
+/* Remove default GTK circular spacing inside windowcontrols */
+headerbar windowcontrols {
+    border-spacing: 0;
+    margin: 0;
+    padding: 0;
+}
+
+/* Edge-style Windows 11 titlebar controls (minimize, maximize, close) */
+headerbar windowcontrols > button {
+    min-width: 46px;
+    min-height: 36px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background-image: none;
+    background-color: transparent;
+    color: #222222;
+    box-shadow: none;
+    transition: background-color 100ms ease-in-out;
+}
+
+/* Make the SVG icons inside the buttons larger and crisper */
+headerbar windowcontrols > button > image {
+    -gtk-icon-size: normal;
+    min-width: 16px;
+    min-height: 16px;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border-radius: 0;
+}
+
+/* Minimize & Maximize hover */
+headerbar windowcontrols > button:hover {
+    background-image: none;
+    background-color: #DCDCDC;
+}
+
+headerbar windowcontrols > button:active {
+    background-image: none;
+    background-color: #CCCCCC;
+}
+
+/* Close button hover (Windows 11 / Edge red) */
+headerbar windowcontrols > button.close:hover {
+    background-image: none;
+    background-color: #C42B1C;
+    color: #FFFFFF;
+}
+
+headerbar windowcontrols > button.close:active {
+    background-image: none;
+    background-color: #B32618;
+    color: #FFFFFF;
 }
 
 /* standard subtle buttons */
@@ -53,12 +127,12 @@ button.primary-btn:hover {
     background-color: #057FB6;
 }
 
-/* active accent tab/button */
+/* active accent tab/button (anchored industrial blue) */
 headerbar button.accent-tab,
 headerbar menubutton.accent-tab > button,
 button.accent-tab {
     background-image: none;
-    background-color: #E58900;
+    background-color: #0067A5;
     color: #FFFFFF;
     border: none;
     border-radius: 0;
@@ -67,7 +141,7 @@ headerbar button.accent-tab:hover,
 headerbar menubutton.accent-tab > button:hover,
 button.accent-tab:hover {
     background-image: none;
-    background-color: #CC7A00;
+    background-color: #005487;
 }
 
 /* flat links like Help */
@@ -109,4 +183,117 @@ headerbar popover modelbutton {
 headerbar popover modelbutton:hover {
     background-color: #DCDCDC;
     color: #222222;
+}
+
+/* Inventor-style ribbon sections */
+.ribbon-section {
+    padding: 2px 10px 2px 10px;
+    border-right: 1px solid #D4D4D4;
+}
+.ribbon-section:last-child {
+    border-right: none;
+}
+
+.ribbon-section-title {
+    font-size: 10px;
+    color: #666666;
+    margin-top: 2px;
+}
+
+/* Flat vertical icon+label ribbon buttons */
+button.ribbon-btn,
+menubutton.ribbon-btn > button {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    padding: 4px 8px;
+    min-width: 48px;
+    color: #222222;
+}
+button.ribbon-btn:hover,
+menubutton.ribbon-btn > button:hover {
+    background-color: #DCDCDC;
+    border: 1px solid #B8B8B8;
+}
+
+.ribbon-btn-label {
+    font-size: 11px;
+}
+
+.ribbon-check {
+    font-size: 11px;
+    padding: 0 6px;
+}
+
+/* Custom Edge-style window controls (minimize, maximize/restore, close) */
+button.win-btn {
+    min-width: 46px;
+    min-height: 36px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background-image: none;
+    background-color: transparent;
+    color: #222222;
+    box-shadow: none;
+}
+
+button.win-btn:hover {
+    background-image: none;
+    background-color: #DCDCDC;
+}
+
+button.win-btn:active {
+    background-image: none;
+    background-color: #CCCCCC;
+}
+
+button.win-btn-close:hover {
+    background-image: none;
+    background-color: #C42B1C;
+    color: #FFFFFF;
+}
+
+button.win-btn-close:active {
+    background-image: none;
+    background-color: #B32618;
+    color: #FFFFFF;
+}
+
+button.primary-btn:disabled {
+    background-image: none;
+    background-color: #E0E0E0;
+    border: 1px solid #C8C8C8;
+    color: #9A9A9A;
+}
+
+button.secondary-btn:disabled {
+    background-image: none;
+    background-color: #EFEFEF;
+    border: 1px solid #D4D4D4;
+    color: #9A9A9A;
+}
+
+/* Grayed-out ribbon buttons (Start/Stop toggle) */
+button.ribbon-btn:disabled {
+    opacity: 0.4;
+    background: transparent;
+    border-color: transparent;
+}
+
+/* Module polling status colors */
+.status-verified {
+    color: #1E7E34;
+    font-weight: 600;
+}
+
+.status-unverified {
+    color: #B76E00;
+    font-weight: 600;
+}
+
+.status-nodata {
+    color: #6C757D;
+    font-weight: 600;
 }
