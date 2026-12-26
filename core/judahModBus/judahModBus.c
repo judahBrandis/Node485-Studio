@@ -53,7 +53,7 @@ struct slave readSlave(modbus_t *ctx, struct slave s) {
 
     // save data to slaveRegister in struct slave
     // rc is the number of registers in which data was stored
-    int rc = modbus_read_registers(ctx, 0, 6, s.slaveRegister);
+    int rc = modbus_read_input_registers(ctx, 0, 6, s.slaveRegister);
 
     // return -1 if data isn't read properlly
     if (rc == -1) {
@@ -65,7 +65,7 @@ struct slave readSlave(modbus_t *ctx, struct slave s) {
     return s;
 }
 
-// Read 6 holding registers from a slave and fill s->slaveRegister.
+// Read 6 input registers from a slave and fill s->slaveRegister.
 // Returns 0 on success, or -1 if the context/slave is invalid or the read fails.
 int readSlaveStatus(modbus_t *ctx, struct slave *s) {
     // Guard against null pointers before calling libmodbus
@@ -74,8 +74,8 @@ int readSlaveStatus(modbus_t *ctx, struct slave *s) {
     // Target the requested slave ID on the RS485 bus
     modbus_set_slave(ctx, s->slaveID);
 
-    // Read 6 consecutive holding registers starting at address 0 into s->slaveRegister
-    int rc = modbus_read_registers(ctx, 0, 6, s->slaveRegister);
+    // Read 6 consecutive input registers starting at address 0 into s->slaveRegister
+    int rc = modbus_read_input_registers(ctx, 0, 6, s->slaveRegister);
 
     // Return -1 if libmodbus reported a timeout or communication error
     if (rc == -1) {
